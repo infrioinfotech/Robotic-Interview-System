@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Interview ({{ field }})</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    #global-timer {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background: #eee;
+      color: #000;
+      padding: 6px 12px;
+      font-weight: bold;
+      border-radius: 4px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen text-gray-800">
+  <div id="global-timer">Time Left: --</div>
+
+  <div class="container mx-auto p-4">
+    <h1 class="text-3xl font-bold mb-4">Final Interview ({{ field }})</h1>
+    <form id="finalForm" method="POST" class="space-y-6">
+      <div id="question-container" class="space-y-4"></div>
+
+      <div class="flex space-x-4 mt-4">
+        <button type="button" id="submitBtn" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Submit Answer</button>
+        <button type="button" id="dropBtn" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Drop</button>
+      </div>
+
+      <input type="hidden" name="finalAnswers" id="finalAnswersInput">
+      <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded mt-4 hidden" id="finalSubmit">Submit All Answers</button>
+    </form>
+  </div>
+
+  <script>
+    const questions = {{ questions|tojson }};
+    let current = 0;
+    const answers = {};
+    const dropped = {};
+    const droppedTimers = {};
+    let timer;
+    let timeLeft = 60;
+    let handlingDroppedKey = null;
+
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      speechSynthesis.speak(utterance);
+    }
+
+    function startDictation(textareaId) {
+      if (!('webkitSpeechRecognition' in window)) {
+        alert("Speech Recognition not supported");
+        return;
+      }
+
+      const recognition = new webkitSpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.lang = "en-US";
+
+      recognition.onresult = function(event) {
+        document.getElementById(textareaId).value = event.results[0][0].transcript;
+      };
+      recognition.onerror = function() {
+        alert("Speech recognition error");
+      };
+      recognition.start();
+    }
+
+    function showQuestion() {
+      if (current >= questions.length && Object.keys(dropped).length === 0 && !handlingDroppedKey) {
+        document.getElementById("question-container").innerHTML = "<h3 class='text-xl font-semibold'>Interview Complete</h3>";
+        document.getElementById("submitBtn").style.display = "none";
+        document.getElementById("dropBtn").style.display = "none";
+        document.getElementById("finalAnswersInput").value = JSON.stringify(answers);
+        document.getElementById("finalSubmit").style.display = "inline-block";
+        clearInterval(globalTimerInterval);
+        return;
+      }
+
+      let qData;
+      let index;
+      let isDropped = false;
+
+      if (current < questions.length) {
+        [index, qData] = questions[current];
+      } else if (Object.keys(dropped).length > 0) {
+        handlingDroppedKey = Object.keys(dropped)[0];
+        [index, qData] = dropped[handlingDroppedKey];
+        timeLeft = 60;
+        isDropped = true;
+      } else {
+        return;
+      }
+
+      document.getElementById("question-container").innerHTML = `
+        <div class="bg-white p-4 rounded shadow">
+          <label for="q${index}" class="block text-lg font-semibold mb-2">
+            Question ${index}: ${qData.question}
+          </label>
+          ${isDropped ? '<div class="text-yellow-600 font-bold mb-2">You dropped this question earlier. Would you like to answer it or drop it again?</div>' : ''}
+          <div class="text-red-600 font-bold mb-2" id="timer">Time left: 60s</div>
+          <div class="flex space-x-2 mb-2">
+            <button type="button" onclick="speak('${qData.question.replace(/'/g, "\\'")}')" class="bg-indigo-600 text-white px-3 py-1 rounded">🔊 Hear</button>
+            <button type="button" onclick="startDictation('q${index}')" class="bg-gray-700 text-white px-3 py-1 rounded">🎙 Speak</button>
+          </div>
+          <textarea id="q${index}" rows="4" class="w-full p-2 border rounded" required></textarea>
+        </div>
+      `;
+
+      document.getElementById("submitBtn").onclick = () => submitAnswer(index, qData);
+      document.getElementById("dropBtn").onclick = () => dropQuestion(index, qData);
+
+      startTimer(`q${index}`, index, qData);
+    }
+
+    function startTimer(textareaId, index, qData) {
+      const timerEl = document.getElementById("timer");
+      const textarea = document.getElementById(textareaId);
+      timerEl.textContent = `Time left: ${timeLeft}s`;
+      clearInterval(timer);
+
+      timer = setInterval(() => {
+        timeLeft--;
+        timerEl.textContent = `Time left: ${timeLeft}s`;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          textarea.disabled = true;
+
+          if (handlingDroppedKey) {
+            delete dropped[handlingDroppedKey];
+            delete droppedTimers[handlingDroppedKey];
+            handlingDroppedKey = null;
+          } else {
+            dropped[`q${index}`] = [index, qData];
+            droppedTimers[`q${index}`] = 60;
+            current++;
+          }
+
+          timeLeft = 60;
+          showQuestion();
+        }
+      }, 1000);
+    }
+
+    function submitAnswer(index, qData) {
+      const answer = document.getElementById(`q${index}`).value.trim();
+      if (answer !== "") answers[`q${index}`] = answer;
+      clearInterval(timer);
+
+      if (handlingDroppedKey) {
+        delete dropped[handlingDroppedKey];
+        delete droppedTimers[handlingDroppedKey];
+        handlingDroppedKey = null;
+      } else {
+        current++;
+      }
+
+      timeLeft = 60;
+      showQuestion();
+    }
+
+    function dropQuestion(index, qData) {
+      clearInterval(timer);
+
+      if (handlingDroppedKey) {
+        answers[`q${index}`] = "";
+        delete dropped[handlingDroppedKey];
+        delete droppedTimers[handlingDroppedKey];
+        handlingDroppedKey = null;
+      } else {
+        dropped[`q${index}`] = [index, qData];
+        droppedTimers[`q${index}`] = timeLeft;
+        current++;
+      }
+
+      timeLeft = 60;
+      showQuestion();
+    }
+    
+const TOTAL_DURATION = 5 * 60 * 1000; // 5 minutes in ms
+let globalTimerInterval;
+
+function startSharedTimer() {
+  const timerEl = document.getElementById("global-timer");
+  const startTime = localStorage.getItem("interview_start_time");
+
+  if (!startTime) {
+    localStorage.setItem("interview_start_time", Date.now());
+  }
+
+  globalTimerInterval = setInterval(() => {
+    const elapsed = Date.now() - parseInt(localStorage.getItem("interview_start_time"));
+    const remaining = Math.max(0, TOTAL_DURATION - elapsed);
+    const minutes = Math.floor(remaining / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    timerEl.textContent = `Time Left: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+    if (remaining <= 0) {
+      clearInterval(globalTimerInterval);
+      alert("⏰ Time's up! Submitting your final answers.");
+      document.getElementById("finalAnswersInput").value = JSON.stringify(answers);
+      document.getElementById("finalForm").submit();
+    }
+  }, 1000);
+}
+
+startSharedTimer();
+
+    showQuestion();
+
+    window.addEventListener("beforeunload", function () {
+      navigator.sendBeacon("/disqualified");
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") {
+        window.location.href = "/disqualified";
+      }
+    });
+  </script>
+
+  <script>
+    document.addEventListener('contextmenu', event => event.preventDefault());
+    document.addEventListener('copy', e => e.preventDefault());
+    document.addEventListener('paste', e => e.preventDefault());
+  </script>
+
+  <script>
+    const channel = new BroadcastChannel("interview-check");
+    channel.postMessage("loaded");
+    channel.onmessage = function (e) {
+      if (e.data === "loaded") {
+        alert("⚠️ Multiple tabs detected! Interview will be ended.");
+        window.location.href = "/disqualified";
+      }
+    };
+  </script>
+</body>
+</html>

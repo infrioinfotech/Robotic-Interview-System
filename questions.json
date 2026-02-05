@@ -1,0 +1,880 @@
+{
+  "software": {
+    "mock": [
+      {
+        "en": "Tell me about yourself.",
+        "fr": "Parlez-moi de vous."
+      },
+      {
+      
+        "en": "Why did you choose software development as your career?",
+        "fr": "Pourquoi avez-vous choisi le développement logiciel comme carrière ?"
+      },
+      {
+        "en": "What programming languages are you most comfortable with?",
+        "fr": "Quels langages de programmation maîtrisez-vous le mieux ?"
+      },
+      {
+        "en": "Describe a challenging project you worked on and how you handled it.",
+        "fr": "Décrivez un projet difficile sur lequel vous avez travaillé et comment vous l'avez géré."
+      }
+    ],
+    "frontend": {
+      "react": {
+        "final": [
+          {
+            "question": "What is React?",
+            "answer": "React is a JavaScript library for building user interfaces.",
+            "keywords": [
+              "building",
+              "interfaces",
+              "javascript",
+              "library",
+              "react",
+              "user"
+            ]
+          },
+          {
+            "question": "What is JSX in React?",
+            "answer": "JSX allows writing HTML in JavaScript.",
+            "keywords": [
+              "allows",
+              "javascript",
+              "writing"
+            ]
+          },
+          {
+            "question": "What are props in React?",
+            "answer": "Props are inputs passed to components from parents.",
+            "keywords": [
+              "components",
+              "inputs",
+              "parents",
+              "passed",
+              "props"
+            ]
+          },
+          {
+            "question": "What is useState in React?",
+            "answer": "A hook that lets you add state to functional components.",
+            "keywords": [
+              "components", 
+              "functional", 
+              "hook", 
+              "lets",
+              "state"
+            ]
+          },
+          {
+            "question": "What is the virtual DOM?",
+            "answer": "A lightweight representation of the real DOM used for efficient updates.",
+            "keywords": [
+              "efficient",
+              "lightweight",
+              "real",
+              "representation",
+              "updates"
+            ]
+          }
+        ]
+      },
+      "angular": {
+        "final": [
+          {
+            "question": "What is Angular?",
+            "answer": "A TypeScript-based framework for building web apps.",
+            "keywords": [
+              "apps",
+              "based",
+              "building",
+              "framework",
+              "typescript"
+            ]
+          },
+          {
+            "question": "What is two-way data binding?",
+            "answer": "Synchronization of data between model and view.",
+            "keywords": [
+              "between",
+              "data",
+              "model",
+              "synchronization",
+              "view"
+            ]
+          },
+          {
+            "question": "What are Angular components?",
+            "answer": "Building blocks of Angular applications.",
+            "keywords": [
+              "angular",
+              "applications",
+              "blocks",
+              "building"
+            ]
+          },
+          {
+            "question": "What is dependency injection?",
+            "answer": "A design pattern used to supply dependencies.",
+            "keywords": [
+              "dependencies",
+              "design",
+              "pattern",
+              "supply"
+            ]
+          },
+          {
+            "question": "What is an Angular directive?",
+            "answer": "Special markers on elements to attach behavior.",
+            "keywords": [
+              "attach",
+              "behavior",
+              "elements",
+              "markers",
+              "special"
+            ]
+          }
+        ]
+      },
+      "vue": {
+        "final": [
+          {
+            "question": "What is Vue.js?",
+            "answer": "A progressive JavaScript framework for UI building.",
+            "keywords": [
+              "building",
+              "framework",
+              "javascript",
+              "progressive"
+            ]
+          },
+          {
+            "question": "What is a Vue component?",
+            "answer": "Reusable units with template, logic, and styles.",
+            "keywords": [
+              "logic",
+              "reusable",
+              "styles",
+              "template",
+              "units"
+            ]
+          },
+          {
+            "question": "What is Vuex?",
+            "answer": "State management pattern and library for Vue.",
+            "keywords": [
+              "library",
+              "management",
+              "pattern",
+              "state"
+            ]
+          },
+          {
+            "question": "What are Vue directives?",
+            "answer": "Special syntax in templates for dynamic DOM behavior.",
+            "keywords": [
+              "behavior",
+              "dynamic",
+              "special",
+              "syntax",
+              "templates"
+            ]
+          },
+          {
+            "question": "What is the Vue template syntax?",
+            "answer": "HTML-based syntax with special features for data binding.",
+            "keywords": [
+              "based",
+              "binding",
+              "data",
+              "features",
+              "special",
+              "syntax"
+            ]
+          }
+        ]
+      }
+    },
+    "backend": {
+      "node.js": {
+        "final": [
+          {
+            "question": "What is Node.js?",
+            "answer": "JavaScript runtime built on Chrome's V8 engine.",
+            "keywords": [
+              "built",
+              "chrome",
+              "engine",
+              "javascript",
+              "runtime"
+            ]
+          },
+          {
+            "question": "What is an event loop?",
+            "answer": "Handles asynchronous operations in Node.js.",
+            "keywords": [
+              "asynchronous",
+              "handles",
+              "node",
+              "operations"
+            ]
+          },
+          {
+            "question": "What are streams in Node.js?",
+            "answer": "Objects to read/write data sequentially.",
+            "keywords": [
+              "data",
+              "objects",
+              "read",
+              "sequentially",
+              "write"
+            ]
+          },
+          {
+            "question": "What is npm?",
+            "answer": "Node package manager for JavaScript libraries.",
+            "keywords": [
+              "javascript",
+              "libraries",
+              "manager",
+              "node",
+              "package"
+            ]
+          },
+          {
+            "question": "What is middleware in Node.js?",
+            "answer": "Functions that handle requests in Express.js.",
+            "keywords": [
+              "express",
+              "functions",
+              "handle",
+              "requests"
+            ]
+          }
+        ]
+      },
+      "python": {
+        "final": [
+          {
+            "question": "What is Python?",
+            "answer": "An interpreted, high-level, general-purpose programming language.",
+            "keywords": [
+              "high",
+              "interpreted",
+              "language",
+              "level",
+              "programming",
+              "purpose"
+            ]
+          },
+          {
+            "question": "What is a decorator?",
+            "answer": "A function that modifies another function.",
+            "keywords": [
+              "another",
+              "function",
+              "modifies"
+            ]
+          },
+          {
+            "question": "What is Flask?",
+            "answer": "A micro web framework for Python.",
+            "keywords": [
+              "framework",
+              "micro",
+              "python"
+            ]
+          },
+          {
+            "question": "What is list comprehension?",
+            "answer": "A concise way to create lists.",
+            "keywords": [
+              "concise",
+              "create",
+              "lists"
+            ]
+          },
+          {
+            "question": "What is a generator?",
+            "answer": "Functions that return an iterator using yield.",
+            "keywords": [
+              "functions",
+              "iterator",
+              "return",
+              "using",
+              "yield"
+            ]
+          }
+        ]
+      },
+      "java": {
+        "final": [
+          {
+            "question": "What is JVM?",
+            "answer": "Java Virtual Machine executes Java bytecode.",
+            "keywords": [
+              "bytecode",
+              "executes",
+              "machine",
+              "virtual"
+            ]
+          },
+          {
+            "question": "What is inheritance in Java?",
+            "answer": "Mechanism for a class to acquire properties of another.",
+            "keywords": [
+              "acquire",
+              "another",
+              "class",
+              "mechanism",
+              "properties"
+            ]
+          },
+          {
+            "question": "What is a constructor?",
+            "answer": "Special method to initialize objects.",
+            "keywords": [
+              "initialize",
+              "method",
+              "objects",
+              "special"
+            ]
+          },
+          {
+            "question": "What is multithreading?",
+            "answer": "Running multiple threads simultaneously.",
+            "keywords": [
+              "multiple",
+              "running",
+              "simultaneously",
+              "threads"
+            ]
+          },
+          {
+            "question": "What is an interface?",
+            "answer": "An abstract type used to specify behavior.",
+            "keywords": [
+              "abstract",
+              "behavior",
+              "specify",
+              "type"
+            ]
+          }
+        ]
+      }
+    },
+    "database": {
+      "mongodb": {
+        "final": [
+          {
+            "question": "What is MongoDB?",
+            "answer": "A NoSQL, document-oriented database.",
+            "keywords": [
+              "database",
+              "document",
+              "nosql",
+              "oriented"
+            ]
+          },
+          {
+            "question": "What is a document in MongoDB?",
+            "answer": "A record in BSON format.",
+            "keywords": [
+              "bson",
+              "format",
+              "record"
+            ]
+          },
+          {
+            "question": "What is a collection?",
+            "answer": "A group of MongoDB documents.",
+            "keywords": [
+              "documents",
+              "group",
+              "mongodb"
+            ]
+          },
+          {
+            "question": "What is an index in MongoDB?",
+            "answer": "Improves the efficiency of queries.",
+            "keywords": [
+              "efficiency",
+              "improves",
+              "queries"
+            ]
+          },
+          {
+            "question": "What is aggregation?",
+            "answer": "A framework for data processing.",
+            "keywords": [
+              "data",
+              "framework",
+              "processing"
+            ]
+          }
+        ]
+      },
+      "mysql": {
+        "final": [
+          {
+            "question": "What is MySQL?",
+            "answer": "An open-source relational database system.",
+            "keywords": [
+              "database",
+              "open",
+              "relational",
+              "source",
+              "system"
+            ]
+          },
+          {
+            "question": "What is a JOIN in SQL?",
+            "answer": "Combines rows from two or more tables.",
+            "keywords": [
+              "combines",
+              "rows",
+              "tables"
+            ]
+          },
+          {
+            "question": "What is normalization?",
+            "answer": "Organizing data to reduce redundancy.",
+            "keywords": [
+              "data",
+              "organizing",
+              "reduce",
+              "redundancy"
+            ]
+          },
+          {
+            "question": "What is a primary key?",
+            "answer": "Unique identifier for table rows.",
+            "keywords": [
+              "identifier",
+              "rows",
+              "table",
+              "unique"
+            ]
+          },
+          {
+            "question": "What is a foreign key?",
+            "answer": "Links rows between two tables.",
+            "keywords": [
+              "between",
+              "links",
+              "rows",
+              "tables"
+            ]
+          }
+        ]
+      },
+      "postgresql": {
+        "final": [
+          {
+            "question": "What is PostgreSQL?",
+            "answer": "An advanced open-source relational database.",
+            "keywords": [
+              "advanced",
+              "database",
+              "open",
+              "relational",
+              "source"
+            ]
+          },
+          {
+            "question": "What are sequences in PostgreSQL?",
+            "answer": "Generate unique numeric values.",
+            "keywords": [
+              "generate",
+              "numeric",
+              "unique",
+              "values"
+            ]
+          },
+          {
+            "question": "What is a schema?",
+            "answer": "Defines the structure of a database.",
+            "keywords": [
+              "database",
+              "defines",
+              "structure"
+            ]
+          },
+          {
+            "question": "What is ACID compliance?",
+            "answer": "Atomicity, Consistency, Isolation, Durability.",
+            "keywords": [
+              "atomicity",
+              "consistency",
+              "durability",
+              "isolation"
+            ]
+          },
+          {
+            "question": "What is a materialized view?",
+            "answer": "A view that stores actual query results.",
+            "keywords": [
+              "actual",
+              "query",
+              "results",
+              "stores",
+              "view"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "marketing": {
+    "mock": [
+      {
+        "en": "Tell me about yourself.",
+        "fr": "Parlez-moi de vous."
+      },
+      {
+        "en": "Why did you choose marketing as your career?",
+        "fr": "Pourquoi avez-vous choisi le marketing comme carrière ?"
+      },
+      {
+        "en": "What marketing tools are you familiar with?",
+        "fr": "Quels outils de marketing connaissez-vous ?"
+      },
+      {
+        "en": "Describe a successful marketing campaign you worked on.",
+        "fr": "Décrivez une campagne marketing réussie sur laquelle vous avez travaillé."
+      }
+    ],
+    "seo": {
+      "on-page": {
+        "final": [
+          {
+            "question": "What is on-page SEO?",
+            "answer": "Optimizing individual web pages for search engines.",
+            "keywords": [
+              "engines",
+              "individual",
+              "optimizing",
+              "pages",
+              "search"
+            ]
+          },
+          {
+            "question": "What is a meta tag?",
+            "answer": "Provides metadata about the HTML document.",
+            "keywords": [
+              "document",
+              "metadata",
+              "provides"
+            ]
+          },
+          {
+            "question": "What is keyword density?",
+            "answer": "Frequency of a keyword in content.",
+            "keywords": [
+              "content",
+              "frequency",
+              "keyword"
+            ]
+          },
+          {
+            "question": "What is alt text?",
+            "answer": "Text description for images.",
+            "keywords": [
+              "description",
+              "images",
+              "text"
+            ]
+          },
+          {
+            "question": "What is header tag optimization?",
+            "answer": "Using H1–H6 tags properly for structure.",
+            "keywords": [
+              "properly",
+              "structure",
+              "tags",
+              "using"
+            ]
+          }
+        ]
+      },
+      "off-page": {
+        "final": [
+          {
+            "question": "What is off-page SEO?",
+            "answer": "SEO activities outside the website.",
+            "keywords": [
+              "activities",
+              "outside",
+              "website"
+            ]
+          },
+          {
+            "question": "What is link building?",
+            "answer": "Getting external links to your site.",
+            "keywords": [
+              "external",
+              "getting",
+              "links",
+              "site"
+            ]
+          },
+          {
+            "question": "What are backlinks?",
+            "answer": "Incoming links from other websites.",
+            "keywords": [
+              "incoming",
+              "links",
+              "other",
+              "websites"
+            ]
+          },
+          {
+            "question": "What is domain authority?",
+            "answer": "A score indicating website credibility.",
+            "keywords": [
+              "credibility",
+              "indicating",
+              "score",
+              "website"
+            ]
+          },
+          {
+            "question": "What is guest posting?",
+            "answer": "Writing articles for other sites with backlinks.",
+            "keywords": [
+              "articles",
+              "backlinks",
+              "other",
+              "sites",
+              "writing"
+            ]
+          }
+        ]
+      },
+      "technical": {
+        "final": [
+          {
+            "question": "What is technical SEO?",
+            "answer": "Improving the technical aspects of a website.",
+            "keywords": [
+              "aspects",
+              "improving",
+              "technical",
+              "website"
+            ]
+          },
+          {
+            "question": "What is a sitemap?",
+            "answer": "A file listing all website pages.",
+            "keywords": [
+              "file",
+              "listing",
+              "pages",
+              "website"
+            ]
+          },
+          {
+            "question": "What is robots.txt?",
+            "answer": "Controls how search engines crawl the site.",
+            "keywords": [
+              "controls",
+              "crawl",
+              "engines",
+              "search",
+              "site"
+            ]
+          },
+          {
+            "question": "What is site speed optimization?",
+            "answer": "Improving website loading times.",
+            "keywords": [
+              "improving",
+              "loading",
+              "times",
+              "website"
+            ]
+          },
+          {
+            "question": "What is mobile-first indexing?",
+            "answer": "Google uses mobile version for ranking.",
+            "keywords": [
+              "google",
+              "mobile",
+              "ranking",
+              "version"
+            ]
+          }
+        ]
+      }
+    },
+    "content": {
+      "copywriting": {
+        "final": [
+          {
+            "question": "What is copywriting?",
+            "answer": "Writing persuasive marketing content.",
+            "keywords": [
+              "content",
+              "marketing",
+              "persuasive",
+              "writing"
+            ]
+          },
+          {
+            "question": "What is a CTA?",
+            "answer": "Call To Action—encourages immediate response.",
+            "keywords": [
+              "action",
+              "call",
+              "encourages",
+              "immediate",
+              "response"
+            ]
+          },
+          {
+            "question": "What is AIDA?",
+            "answer": "Attention, Interest, Desire, Action framework.",
+            "keywords": [
+              "action",
+              "attention",
+              "desire",
+              "framework",
+              "interest"
+            ]
+          },
+          {
+            "question": "What is tone of voice?",
+            "answer": "Style of communication in content.",
+            "keywords": [
+              "communication",
+              "content",
+              "style"
+            ]
+          },
+          {
+            "question": "What is benefit-driven copy?",
+            "answer": "Focuses on outcomes for the reader.",
+            "keywords": [
+              "focuses",
+              "outcomes",
+              "reader"
+            ]
+          }
+        ]
+      },
+      "blogging": {
+        "final": [
+          {
+            "question": "What is a blog?",
+            "answer": "Regularly updated website with written content.",
+            "keywords": [
+              "content",
+              "regularly",
+              "updated",
+              "website",
+              "written"
+            ]
+          },
+          {
+            "question": "What is evergreen content?",
+            "answer": "Content that stays relevant over time.",
+            "keywords": [
+              "content",
+              "relevant",
+              "stays",
+              "time"
+            ]
+          },
+          {
+            "question": "What is internal linking?",
+            "answer": "Links to other pages on the same site.",
+            "keywords": [
+              "links",
+              "other",
+              "pages",
+              "same",
+              "site"
+            ]
+          },
+          {
+            "question": "What is a content calendar?",
+            "answer": "Plan for publishing content regularly.",
+            "keywords": [
+              "content",
+              "plan",
+              "publishing",
+              "regularly"
+            ]
+          },
+          {
+            "question": "What is SEO optimization for blogs?",
+            "answer": "Improving blog visibility in search engines.",
+            "keywords": [
+              "blog",
+              "engines",
+              "improving",
+              "search",
+              "visibility"
+            ]
+          }
+        ]
+      },
+      "video marketing": {
+        "final": [
+          {
+            "question": "What is video marketing?",
+            "answer": "Using video to promote or market products.",
+            "keywords": [
+              "market",
+              "products",
+              "promote",
+              "using",
+              "video"
+            ]
+          },
+          {
+            "question": "What is a video script?",
+            "answer": "Written content for video narration.",
+            "keywords": [
+              "content",
+              "narration",
+              "video",
+              "written"
+            ]
+          },
+          {
+            "question": "What is audience targeting?",
+            "answer": "Selecting the right viewers for content.",
+            "keywords": [
+              "content",
+              "right",
+              "selecting",
+              "viewers"
+            ]
+          },
+          {
+            "question": "What is video SEO?",
+            "answer": "Optimizing videos to rank in search engines.",
+            "keywords": [
+              "engines",
+              "optimizing",
+              "rank",
+              "search",
+              "videos"
+            ]
+          },
+          {
+            "question": "What is a video funnel?",
+            "answer": "Stages of engaging users through video.",
+            "keywords": [
+              "engaging",
+              "stages",
+              "through",
+              "users",
+              "video"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

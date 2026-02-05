@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Info - Stage 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl p-8 fade-in">
+    <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">Candidate Registration</h2>
+    <form action="/" method="POST" enctype="multipart/form-data" class="space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block mb-1 font-medium">Full Name</label>
+          <input type="text" name="name" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div>
+          <label class="block mb-1 font-medium">Email</label>
+          <input type="email" name="email" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div>
+          <label class="block mb-1 font-medium">Phone</label>
+          <input type="tel" name="phone" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        </div>
+        <div>
+          <label class="block mb-1 font-medium">Field</label>
+          <select name="field" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400" onchange="updateSubfields(this.value)">
+            <option value="">-- Select --</option>
+            <option value="software">Software</option>
+            <option value="marketing">Marketing</option>
+          </select>
+        </div>
+        <div>
+          <label class="block mb-1 font-medium">Subfield</label>
+          <select name="subfield" id="subfield" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"></select>
+        </div>
+        <div>
+          <label class="block mb-1 font-medium">Major Skill</label>
+          <select name="skill" id="skill" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"></select>
+        </div>
+      </div>
+      <div>
+        <label class="block mb-1 font-medium">Upload Resume</label>
+        <input type="file" name="resume" accept=".pdf,.doc,.docx" required class="w-full">
+      </div>
+      <div class="text-center">
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-lg transition-all duration-300 ease-in-out shadow-md">Next</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const subfields = {
+      software: ["frontend", "backend", "database"],
+      marketing: ["seo", "content"]
+    };
+    const skills = {
+      frontend: ["react", "angular", "vue"],
+      backend: ["django", "flask", "node"],
+      database: ["mysql", "mongodb", "postgres"],
+      seo: ["on-page", "off-page"],
+      content: ["writing", "strategy"]
+    };
+
+    function updateSubfields(field) {
+      const subfieldSelect = document.getElementById("subfield");
+      const skillSelect = document.getElementById("skill");
+      subfieldSelect.innerHTML = "<option value=''>-- Select --</option>";
+      skillSelect.innerHTML = "<option value=''>-- Select --</option>";
+
+      if (subfields[field]) {
+        subfields[field].forEach(sub => {
+          subfieldSelect.innerHTML += `<option value="${sub}">${sub}</option>`;
+        });
+      }
+
+      subfieldSelect.addEventListener('change', function () {
+        const selectedSub = this.value;
+        skillSelect.innerHTML = "<option value=''>-- Select --</option>";
+        if (skills[selectedSub]) {
+          skills[selectedSub].forEach(skill => {
+            skillSelect.innerHTML += `<option value="${skill}">${skill}</option>`;
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>

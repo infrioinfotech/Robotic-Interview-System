@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Robotic Interview System - Stage 2</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    #global-timer {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background: #f0f0f0;
+      color: #000;
+      padding: 8px 12px;
+      font-weight: bold;
+      border-radius: 6px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+      z-index: 9999;
+    }
+    .interview-container {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .assistant-video {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .assistant-side { flex: 0 0 30%; }
+    .question-side { flex: 1; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <div id="global-timer">Time Left: 5:00</div>
+
+  <div class="max-w-6xl mx-auto py-12 px-6 bg-white shadow-lg rounded-xl mt-16 interview-container">
+    <div class="assistant-side">
+      <video autoplay muted loop class="assistant-video">
+        <source src="{{ url_for('static', filename='videos/virtual_assistant.mp4') }}" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="question-side">
+      <h1 class="text-3xl font-bold mb-2 text-center text-blue-700">Robotic Interview System</h1>
+      <h2 class="text-xl font-semibold mb-4 text-center">Stage 2: Mock Interview ({{ field }})</h2>
+      <p class="text-center mb-6 text-gray-600">Please answer the following questions as if you were in a real interview.</p>
+
+      <div class="mb-6 text-center">
+        <label for="language" class="text-lg font-medium mr-2">Select Language:</label>
+        <select id="language" class="border px-3 py-2 rounded">
+          <option value="en-US" selected>English</option>
+          <option value="fr-FR">Français (French)</option>
+        </select>
+      </div>
+
+      <form id="interview-form" method="POST">
+  {% for question in questions %}
+  <div id="question{{ loop.index0 }}" class="question-block p-5 border rounded-md shadow-sm bg-gray-50 mb-4" style="display: none;">
+    <label for="q{{ loop.index0 }}" class="font-medium text-lg block mb-2">
+      Question {{ loop.index }}:
+      <span id="qtext{{ loop.index0 }}"></span>
+    </label>
+
+    <div class="flex gap-3 my-2">
+      <button type="button" onclick="speak('{{ question.en }}')" class="px-3 py-1 bg-blue-100 hover:bg-blue-200 rounded">🔊 Hear</button>
+      <button type="button" onclick="startDictation('q{{ loop.index0 }}')" class="px-3 py-1 bg-blue-100 hover:bg-blue-200 rounded">🎙 Speak</button>
+    </div>
+
+    <textarea id="q{{ loop.index0 }}" name="q{{ loop.index0 }}" rows="4" required class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 mb-4"></textarea>
+    <button type="button" class="next-btn bg-blue-600 text-white px-5 py-2 rounded hover:bg-blue-700 transition" onclick="nextQuestion({{ loop.index0 }})">Submit Answer</button>
+  </div>
+  {% endfor %}
+
+        <div id="final-submit" class="text-center mt-8" style="display: none;">
+          <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold shadow-lg transition">Submit and Proceed to Final Interview</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let voices = [];
+    speechSynthesis.onvoiceschanged = function() {
+      voices = speechSynthesis.getVoices();
+    };
+
+    function speak(text, callback = null) {
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const lang = document.getElementById('language')?.value || 'en-US';
+      utterance.lang = lang;
+      const voice = voices.find(v => v.lang.startsWith(lang.split('-')[0]));
+      if (voice) utterance.voice = voice;
+      if (callback) utterance.onend = callback;
+      speechSynthesis.speak(utterance);
+    }
+
+    function startDictation(textareaId) {
+      if (!('webkitSpeechRecognition' in window)) {
+        alert("Speech Recognition not supported");
+        return;
+      }
+      const recognition = new webkitSpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.lang = "en-US"; // Keep input in English
+      recognition.onresult = event => {
+        document.getElementById(textareaId).value = event.results[0][0].transcript;
+      };
+      recognition.onerror = () => alert("Speech recognition error");
+      recognition.start();
+    }
+
+    let currentQuestion = 0;
+    const totalQuestions = {{ questions|length }};
+    const questions = {{ questions | tojson }};
+
+window.onload = function() {
+  alert("Mock Interview Started — You have 5 minutes to complete.");
+
+  const langSelect = document.getElementById('language');
+  const selectedLang = langSelect.value || 'en-US';
+  if (!selectedLang) langSelect.value = 'en-US';
+
+  // Welcome message
+  speak(
+    selectedLang === 'fr-FR'
+      ? "Bienvenue dans la phase d'entretien simulé de notre système d'entretien robotisé. Laissez-moi vous poser quelques questions de base."
+      : "Welcome to the mock interview phase of our robotic interview system. Let me ask you some basic questions.",
+    () => {
+      langSelect.parentElement.style.display = 'none'; // Hide language selector
+      startGlobalTimer(); // Start the timer here
+      showQuestion(0);
+    }
+  );
+};
+   function showQuestion(index) {
+  const block = document.getElementById(`question${index}`);
+  if (!block) return;
+
+  block.style.display = 'block';
+
+  const lang = document.getElementById("language").value || "en-US";
+  const langCode = lang.startsWith("fr") ? "fr" : "en";
+
+  const questionText = questions[index][langCode];
+  document.getElementById(`qtext${index}`).innerText = questionText;
+
+  speak(`Question ${index + 1}: ${questionText}`);
+}
+
+
+    function nextQuestion(index) {
+      const block = document.getElementById(`question${index}`);
+      const textarea = block.querySelector('textarea');
+      if (!textarea.value.trim()) {
+        alert("Please answer the question before proceeding.");
+        return;
+      }
+      block.style.display = 'none';
+      speechSynthesis.cancel();
+      if (index + 1 < totalQuestions) {
+        showQuestion(index + 1);
+      } else {
+        speak("Thank you for completing the mock interview. Now let's proceed to the final stage.");
+        document.getElementById("final-submit").style.display = "block";
+      }
+    }
+
+  <!-- The rest of your Timer, Anti-cheat, etc. scripts unchanged -->
+
+  let timerDuration = 5 * 60; // 5 minutes in seconds
+
+function startGlobalTimer() {
+  localStorage.setItem("interview_start_time", Date.now());
+
+  let timeLeft = timerDuration;
+  const timerEl = document.getElementById("global-timer");
+
+  const timerInterval = setInterval(() => {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    timerEl.textContent = `Time Left: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+    timeLeft--;
+
+    if (timeLeft < 0) {
+      clearInterval(timerInterval);
+      alert("⏰ Time's up! Moving to final stage.");
+      document.getElementById("interview-form").submit();
+    }
+  }, 1000);
+}
+  </script>
+
+</body>
+</html>

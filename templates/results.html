@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #ffffff);
+      color: #333;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 60px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    .score-summary {
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+
+    .score-summary.passed {
+      background-color: #e8f5e9;
+      border: 1px solid #66bb6a;
+    }
+
+    .score-summary.failed {
+      background-color: #ffebee;
+      border: 1px solid #ef5350;
+    }
+
+    .score-summary h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .success-message p,
+    .info-message p {
+      font-size: 1.1rem;
+      margin: 10px 0;
+    }
+
+    .success-message {
+      color: #2e7d32;
+    }
+
+    .info-message {
+      color: #c62828;
+    }
+
+    .btn {
+      background-color: #3498db;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #2980b9;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 20px;
+        padding: 20px;
+      }
+
+      .btn {
+        width: 100%;
+        display: block;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Interview Results</h1>
+
+    <div class="score-summary {% if score >= 5 %}passed{% else %}failed{% endif %}">
+      <h2>Your Score: {{ score }}/10</h2>
+      <p>Field: {{ field }}</p>
+
+      {% if score >= 5 %}
+        <div class="success-message">
+          <p>🎉 Congratulations! You passed the interview.</p>
+          <p>Your resume has been sent to HR for review.</p>
+        </div>
+      {% else %}
+        <div class="info-message">
+          <p>Thank you for participating.</p>
+          <p>We'll review your application.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <div>
+      <a href="{{ url_for('stage1') }}" class="btn">⬅ Back to Homepage</a>
+    </div>
+  </div>
+
+  <script>
+    if (document.cookie.includes("clearTimer")) {
+      localStorage.removeItem("globalTimer");
+      localStorage.removeItem("globalTimerStarted");
+      document.cookie = "clearTimer=; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
+    }
+  </script>
+</body>
+</html>

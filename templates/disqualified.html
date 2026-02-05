@@ -1,0 +1,61 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interview Disqualified</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fbeaea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .box {
+      background: #fff;
+      border: 2px solid #e74c3c;
+      padding: 40px 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      max-width: 500px;
+    }
+    .box h1 {
+      color: #e74c3c;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+    .box p {
+      color: #333;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+    .box a {
+      display: inline-block;
+      margin-top: 10px;
+      background-color: #e74c3c;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+    .box a:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Interview Terminated ❌</h1>
+    <p>You attempted to switch tabs or leave the interview window.<br/>
+    For security reasons, the session has been terminated.</p>
+
+    <a href="{{ url_for('stage1') }}">🔁 Restart Interview</a>
+  </div>
+</body>
+</html>
